@@ -1,0 +1,19 @@
+# Render Deploy Configuration
+# This ensures Render uses the correct Dockerfile and settings
+
+services:
+  - type: web
+    name: agency-os-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8000
+    healthCheckPath: /health
+    healthCheckInterval: 30
+    healthCheckTimeout: 5
+    healthCheckStartupFailureThreshold: 3
